@@ -100,11 +100,13 @@ function renderResults(texts) {
           </svg>
         </button>
       </div>
-      <div class="result-item__body" data-text="${escapeAttr(text)}"></div>
+      <div class="result-item__body"></div>
     `;
 
+    const body = item.querySelector('.result-item__body');
+    body.dataset.text = text; // set via DOM API — no HTML-escaping needed
     resultsListEl.appendChild(item);
-    typeText(item.querySelector('.result-item__body'), text, i * 60);
+    typeText(body, text, i * 60);
   });
 
   resultsEl.hidden = false;
@@ -179,10 +181,6 @@ async function copyToClipboard(text, btn) {
   } catch {
     /* clipboard not available */
   }
-}
-
-function escapeAttr(str) {
-  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 function shake(el) {

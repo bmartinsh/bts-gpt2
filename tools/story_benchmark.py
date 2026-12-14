@@ -42,7 +42,8 @@ AROUSAL = {
 
 
 def sentences(text):
-    parts = re.split(r"(?<=[.!?…])\s+|\n{2,}", text.strip())
+    # "..." and "…" are pauses inside a sentence, not sentence ends.
+    parts = re.split(r"(?<=[!?])\s+|(?<=[^.…]\.)\s+|\n{2,}", text.strip())
     return [p.strip() for p in parts if p.strip()]
 
 

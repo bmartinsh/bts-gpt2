@@ -83,6 +83,10 @@ STRUCTURE
    one tiny soft action, the refrain, an echo of the previous scene.
 4. Winding down (~12%): even slower, anchors go to rest one by one.
 5. Closing ritual (~5%): end with the exact closing line given.
+Separate blocks with a line containing only "* * *": one block for
+settling-in + anchors, one block per scene, one block for winding down +
+closing. (The app renders the separator as a longer pause, and the benchmark
+uses it to find the scenes.)
 
 ANCHORS
 - Use only the anchors provided, each with its FIXED EPITHET, written the
